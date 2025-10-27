@@ -1,0 +1,177 @@
+/*
+ * CSS Unificado: Baseado no Modelo 1 (Moderno, Dark-First)
+ * com integração dos recursos de Acessibilidade do Modelo 2.
+ */
+
+/* ------------------------------------ */
+/* 1. VARIÁVEIS DE COR SEMÂNTICAS (DARK-FIRST) */
+/* ------------------------------------ */
+:root {
+    /* Cores Padrão (Dark Mode) */
+    --bg: #0b0f19;
+    --card: #111827;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    
+    /* Cores de Ação/Status */
+    --brand: #22c55e;        /* Verde (Primary) */
+    --brand-strong: #16a34a; /* Verde mais escuro */
+    --accent: #f59e0b;       /* Laranja (Acento) */
+    --danger: #ef4444;       /* Vermelho (Perigo) */
+    --ok: #22c55e;           /* Verde (Sucesso) */
+    --border-dark: #30363d;
+}
+
+/* ------------------------------------ */
+/* 2. LIGHT MODE (Sistema Nativo) */
+/* ------------------------------------ */
+@media (prefers-color-scheme: light) {
+    :root {
+        /* Ajuste de Cores para Light Mode */
+        --bg: #f5f6fb;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        
+        /* Mantendo Cores de Ação, mas ajustando a cor do texto no brand (para contraste) */
+        --brand: #10b981; /* Um verde um pouco mais neutro no light */
+        --brand-strong: #059669;
+        --border-light: #e2e8f0;
+    }
+}
+
+/* ------------------------------------ */
+/* 3. ESTILOS BASE E UTILITÁRIOS (MODELO 1) */
+/* ------------------------------------ */
+*{box-sizing:border-box}
+html{font-size:18px}
+body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    /* Transição suave para Modo Escuro/Claro */
+    transition: background-color .3s, color .3s;
+}
+.hidden{display:none !important;}
+
+/* Cards, Inputs e Botões */
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{
+    width:100%;max-width:720px;
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    padding:28px;
+    border:1px solid var(--border-dark, var(--border-light));
+}
+.label{display:block;margin:16px 0 6px;color:var(--muted)}
+.input{
+    width:100%;padding:12px 14px;
+    border:1px solid var(--border-dark, var(--border-light));
+    border-radius:12px;
+    background:transparent;
+    color:var(--text);
+    font-size:1rem;
+    transition: border-color .2s;
+}
+.input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(34, 197, 94, 0.2);} /* Efeito de foco mais suave */
+.row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{
+    padding:10px 14px;border-radius:12px;
+    border:1px solid var(--border-dark, var(--border-light));
+    background:transparent;color:var(--text);cursor:pointer;
+    font-weight:600;
+    transition: background-color .2s, border-color .2s;
+}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:700}
+.btn.primary:hover{background:var(--brand-strong);border-color:var(--brand-strong)}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.text{border:none;background:transparent;color:var(--brand)}
+
+/* Layouts e Componentes */
+.topbar, .header{
+    position:sticky;top:0;z-index:10;
+    background:var(--card);
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+.header-content{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.container, .content-container{padding:16px;max-width:980px;margin:0 auto 60px}
+.sep{border:none;border-top:1px solid var(--border-dark, var(--border-light));margin:16px 0}
+
+/* NavBar (Fixo Inferior) */
+.navbar{
+    position:fixed;left:0;right:0;bottom:0;height:64px;
+    display:flex;justify-content:space-around;align-items:center;
+    background:var(--card);
+    box-shadow:0 -5px 15px rgba(0,0,0,.15);
+    z-index:20;
+}
+.navbar .nav-item{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    background:transparent;border:none;color:var(--muted);
+    padding:8px 10px;border-radius:12px;font-weight:700;
+    transition: color .2s, background-color .2s;
+}
+.navbar .nav-item.active{color:var(--bg);background:var(--brand)}
+.navbar .nav-item svg{display:block}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.65);display:flex;justify-content:center;align-items:center;padding:16px}
+.modal-card{
+    background:var(--card);
+    border-radius:18px;padding:20px;
+    width:min(720px,95vw);max-height:90vh;
+    overflow-y:auto;
+    border:1px solid var(--border-dark, var(--border-light));
+}
+
+/* ------------------------------------ */
+/* 4. INTEGRAÇÃO DA ACESSIBILIDADE (MODELO 2) */
+/* ------------------------------------ */
+
+/* Painel de Acessibilidade (mantendo o estilo visual do Modelo 2, mas com as cores do 1) */
+.painel-a11y{
+    position:fixed;right:-100%;top:0;height:100vh;
+    width:min(350px,90vw);
+    background:var(--card);
+    border-left:1px solid var(--border-dark, var(--border-light));
+    box-shadow:-2px 0 16px rgba(0,0,0,.15);
+    padding:16px;transition:right .3s ease;z-index:100
+}
+.painel-a11y.aberto{right:0}
+.painel-a11y .opt{margin-bottom:12px;display:flex;flex-direction:column}
+
+/* Estilos de Acessibilidade Aplicados ao Body */
+
+/* MODO ESCURO FORÇADO (para quem usa Light Mode no SO, mas força o Dark no app) */
+body.dark-mode {
+    background: var(--bg);
+    color: var(--text);
+}
+body.dark-mode :root {
+    --bg: #0b0f19;
+    --card: #111827;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    /* Força cores Dark Mode */
+}
+
+/* ALTO CONTRASTE */
+body.altocontraste {
+    filter: contrast(1.1) saturate(1.1);
+}
+
+/* MODO SIMPLIFICADO (remove elementos "decorativos" para foco) */
+body.simplificada .note, 
+body.simplificada .label, /* removendo labels conforme Modelo 2 */
+body.simplificada .icon-btn {
+    display: none !important;
+}
+body.simplificada .tabbtn {
+    font-size: 1.1rem; /* Aumenta o tamanho do texto do botão para foco */
+}
+body.simplificada .card {
+    border: 2px solid var(--brand); /* Destaca o card */
+    box-shadow: none;
+}
